@@ -1,6 +1,8 @@
 package senai.weg.cadastroCliente.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import senai.weg.cadastroCliente.dto.cliente.ClienteRequest;
 import senai.weg.cadastroCliente.dto.cliente.ClienteResponse;
@@ -18,34 +20,39 @@ public class ClienteController {
 
 
     @PostMapping("/register")
-    public ClienteResponse create(@RequestBody ClienteRequest clienteRequest) {
-        return clienteService.create(clienteRequest);
+    public ResponseEntity<ClienteResponse> create(@RequestBody ClienteRequest clienteRequest) {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(clienteService.create(clienteRequest));
 
     }
 
     @GetMapping("/list")
-    public List<ClienteResponse> listAll() {
-        return clienteService.listAll();
+    public ResponseEntity<List<ClienteResponse>> listAll() {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(clienteService.listAll());
 
     }
 
 
     @GetMapping("/list/{id}")
-    public ClienteResponse listId(@PathVariable("id") Long id) {
-        return clienteService.findById(id);
+    public ResponseEntity<ClienteResponse> listId(@PathVariable("id") Long id) {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(clienteService.findById(id));
 
     }
 
     @PutMapping("/update/{id}")
-    public ClienteResponse update(@PathVariable("id") long id, @RequestBody ClienteRequest clienteRequest) {
-        return clienteService.update(id, clienteRequest);
+    public ResponseEntity<ClienteResponse> update(@PathVariable("id") long id, @RequestBody ClienteRequest clienteRequest) {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(clienteService.update(id, clienteRequest));
 
     }
 
 
     @DeleteMapping("/delete/{id}")
-    public void delete(@PathVariable("id") Long id) {
+    public ResponseEntity<ClienteResponse> delete(@PathVariable("id") Long id) {
         clienteService.delete(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
 

@@ -1,6 +1,8 @@
 package senai.weg.cadastroCliente.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import senai.weg.cadastroCliente.dto.pedido.PedidoRequest;
 import senai.weg.cadastroCliente.dto.pedido.PedidoResponse;
@@ -17,34 +19,39 @@ public class PedidoController {
 
 
     @PostMapping("/register")
-    public PedidoResponse create(@RequestBody PedidoRequest pedidoRequest) {
-        return pedidoService.create(pedidoRequest);
+    public ResponseEntity<PedidoResponse> create(@RequestBody PedidoRequest pedidoRequest) {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(pedidoService.create(pedidoRequest));
 
     }
 
     @GetMapping("/list")
-    public List<PedidoResponse> listAll() {
-        return pedidoService.listAll();
+    public ResponseEntity<List<PedidoResponse>> listAll() {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(pedidoService.listAll());
 
     }
 
 
     @GetMapping("/list/{id}")
-    public PedidoResponse listId(@PathVariable("id") Long id) {
-        return pedidoService.findById(id);
+    public ResponseEntity<PedidoResponse> listId(@PathVariable("id") Long id) {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(pedidoService.findById(id));
 
     }
 
     @PutMapping("/update/{id}")
-    public PedidoResponse update(@PathVariable("id") long id, @RequestBody PedidoRequest pedidoRequest) {
-        return pedidoService.update(id, pedidoRequest);
+    public ResponseEntity<PedidoResponse> update(@PathVariable("id") long id, @RequestBody PedidoRequest pedidoRequest) {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(pedidoService.update(id, pedidoRequest));
 
     }
 
 
     @DeleteMapping("/delete/{id}")
-    public void delete(@PathVariable("id") Long id) {
+    public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
         pedidoService.delete(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
 }
